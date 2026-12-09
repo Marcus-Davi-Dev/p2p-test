@@ -9,7 +9,7 @@ const certOptions = {
 
 const server = http.createServer(certOptions, (req, res)=>{
     res.writeHead(200, {"Content-Type": "text/plain"});
-    res.end("Succesfully connectde to the server");
+    res.end("Succesfully connected to the server");
 });
 
 const wss = new WebSocketServer({server});
@@ -17,7 +17,7 @@ console.log("Servidor funcionando na porta 8080.");
 
 /**
  * @type {Set<WebSocket>}
- */
+*/
 const clients = new Set();
 const clientsPair = []
 const decoder = new TextDecoder();
@@ -25,6 +25,8 @@ const decoder = new TextDecoder();
 function fillEmptyBits(str, size = 8){
     return "0".repeat(Math.max(size - str.length, 0)) + str;
 }
+
+let messageCount = 0;
 
 wss.on("connection", function(socket){
     clients.add(socket);
