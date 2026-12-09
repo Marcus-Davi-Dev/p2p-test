@@ -3,8 +3,8 @@ const fs = require("fs");
 const http = require("https");
 
 const certOptions = {
-    cert: fs.readFileSync("./../../../cert.crt", "utf-8"),
-    key: fs.readFileSync("./../../../cert.key", "utf-8")
+    cert: fs.readFileSync("./../../../cert/server/cert.crt", "utf-8"),
+    key: fs.readFileSync("./../../../cert/server/cert.key", "utf-8")
 };
 
 const server = http.createServer(certOptions, (req, res)=>{
