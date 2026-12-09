@@ -20,6 +20,7 @@ console.log("Servidor funcionando na porta 8080.");
  */
 const clients = new Set();
 const clientsPair = []
+const decoder = new TextDecoder();
 
 function fillEmptyBits(str, size = 8){
     return "0".repeat(Math.max(size - str.length, 0)) + str;
@@ -40,7 +41,7 @@ wss.on("connection", function(socket){
     socket.on("message", function(message){
         clients.forEach(function (client){
             if(client !== socket && client.readyState === WebSocket.OPEN){
-                client.send(content); // content already is a string
+                client.send(decoder.decode(message)); // test purposes
             }
         });
     });
